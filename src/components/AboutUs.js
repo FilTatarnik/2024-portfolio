@@ -4,14 +4,14 @@ import React from "react";
 const AboutUs = () => (
   <section
     id="about"
-    className="min-h-screen flex flex-col justify-center bg-blue-100 p-12 md:left-64"
+    className="min-h-screen flex flex-col justify-center bg-universal-100 p-12 md:left-64"
   >
-    <h2 className="text-4xl font-bold mb-12 text-center text-blue-800">
+    <h2 className="text-4xl font-bold mb-12 text-center text-universal-800">
       About Me
     </h2>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <h3 className="text-2xl font-bold mb-4 text-blue-700">Background</h3>
+        <h3 className="text-2xl font-bold mb-4 text-universal-700">Background</h3>
         <p className="text-gray-700">
           I'm a full-stack web developer building functional, user-focused
           applications using React, Node.js, and PostgreSQL. I'm currently
@@ -33,36 +33,36 @@ const AboutUs = () => (
         </p>
       </div>
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <h3 className="text-2xl font-bold mb-4 text-blue-700">Skills</h3>
+        <h3 className="text-2xl font-bold mb-4 text-universal-700">Skills</h3>
         <div className="text-gray-700 space-y-3">
           <div>
-            <span className="font-semibold text-blue-600">Frontend:</span>{" "}
+            <span className="font-semibold text-universal-600">Frontend:</span>{" "}
             React, JavaScript, HTML5, CSS3, Tailwind, Responsive Design
           </div>
           <div>
-            <span className="font-semibold text-blue-600">
+            <span className="font-semibold text-universal-600">
               Backend & Databases:
             </span>{" "}
             Node.js, Express, PostgreSQL, Sequelize, RESTful APIs
           </div>
           <div>
-            <span className="font-semibold text-blue-600">
+            <span className="font-semibold text-universal-600">
               Tools & Methodology:
             </span>{" "}
             Git, GitHub, Agile, Firebase, Cloudflare, GitHub Pages
           </div>
           <div>
-            <span className="font-semibold text-blue-600">Systems:</span>{" "}
+            <span className="font-semibold text-universal-600">Systems:</span>{" "}
             Windows, Linux, macOS
           </div>
           <div>
-            <span className="font-semibold text-blue-600">Other:</span> Python,
+            <span className="font-semibold text-universal-600">Other:</span> Python,
             Music Production, Rubik's Cube, PC Building
           </div>
         </div>
       </div>
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <h3 className="text-2xl font-bold mb-4 text-blue-700">Experience</h3>
+        <h3 className="text-2xl font-bold mb-4 text-universal-700">Experience</h3>
         <p className="text-gray-700">
           My background is years of building real projects and running my own
           business. I've shipped a dog walking marketplace (LeashPals), a dating
@@ -73,9 +73,9 @@ const AboutUs = () => (
         </p>
       </div>
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <h3 className="text-2xl font-bold mb-4 text-blue-700">Education</h3>
+        <h3 className="text-2xl font-bold mb-4 text-universal-700">Education</h3>
         <div className="text-gray-700">
-          <p className="font-semibold text-blue-600 mb-2">
+          <p className="font-semibold text-universal-600 mb-2">
             General Assembly Chicago
           </p>
           <p className="font-medium mb-3">Full Stack Developer Bootcamp</p>

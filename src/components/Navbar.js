@@ -16,6 +16,8 @@ import {
   Leaf,
   Zap,
 } from "lucide-react";
+import { Palette } from "lucide-react";
+import ThemeModal from "./ThemeModal";
 import ContactFormModal from "./ContactFormModal"; // Import the new component
 import OsrsStats from "./OsrsStats";
 import PokemonCards from "./PokemonCards";
@@ -32,6 +34,11 @@ const Navbar = ({ isOpen, setIsOpen }) => {
   const [isStrainModalOpen, setIsStrainModalOpen] = useState(false);
   const [isWhosThatPokemonModalOpen, setIsWhosThatPokemonModalOpen] =
     useState(false);
+  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
+
+  const toggleThemeModal = () => {
+    setIsThemeModalOpen(!isThemeModalOpen)
+  };
 
   const toggleContactModal = () => {
     setIsContactModalOpen(!isContactModalOpen);
@@ -73,12 +80,12 @@ const Navbar = ({ isOpen, setIsOpen }) => {
         className={`fixed left-0 top-0 h-full w-64 bg-white shadow-lg flex flex-col p-6 transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 z-40`}
       >
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold mb-2 text-blue-600">
+          <h1 className="text-2xl md:text-3xl font-bold mb-2 text-universal-600">
             <Link
               to="home"
               smooth={true}
               duration={500}
-              className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+              className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
             >
               Filip Tatarnik
             </Link>
@@ -92,7 +99,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
                 to="home"
                 smooth={true}
                 duration={500}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Home size={20} className="mr-2" />
                 Home
@@ -103,7 +110,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
                 to="about"
                 smooth={true}
                 duration={500}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <User size={20} className="mr-2" />
                 About
@@ -114,7 +121,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
                 to="projects"
                 smooth={true}
                 duration={500}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Briefcase size={20} className="mr-2" />
                 Projects
@@ -123,7 +130,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={toggleContactModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Mail size={20} className="mr-2" />
                 Contact
@@ -137,7 +144,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={toggleStocksModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <CircleDollarSign size={20} className="mr-2" />
                 Stocks
@@ -146,7 +153,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={toggleOsrsModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <ChartColumnIncreasing size={20} className="mr-2" />
                 Osrs Stats
@@ -155,7 +162,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={toggleStrainModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Leaf size={20} className="mr-2" />
                 Strain List
@@ -164,7 +171,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={togglePokemonModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Cat size={20} className="mr-2" />
                 Pokemon Cards I Need
@@ -173,14 +180,23 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <li>
               <button
                 onClick={toggleWhosThatPokemonModal}
-                className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
               >
                 <Zap size={20} className="mr-2" />
                 Who's That Pokemon
               </button>
             </li>
+            <li>
+              <button
+                onClick={toggleThemeModal}
+                className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
+              >
+                <Palette size={20} className="mr-2" />
+                Theme
+              </button>
+            </li>
             {/* <li>
-              <button onClick={togglePokemonModal} className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors">
+              <button onClick={togglePokemonModal} className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors">
                 <Cat size={20} className="mr-2" />DragonBall Books I Need
               </button>
             </li> */}
@@ -188,7 +204,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
               {/* <img src="https://ghchart.rshah.org/FilTatarnik" alt="GitHub Contributions" class="contribution-chart" /> */}
             </li>
             <li>
-              {/* <button onClick={toggleCodeSandbox} classname="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors">
+              {/* <button onClick={toggleCodeSandbox} classname="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors">
                 <Cat size={20} className='mr-2'/>Code Sandbox
               </button> */}
             </li>
@@ -199,7 +215,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             to="home"
             smooth={true}
             duration={500}
-            className="flex items-center text-gray-700 hover:text-blue-600 cursor-pointer transition-colors"
+            className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
           >
             FT
           </Link>
@@ -220,6 +236,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
         isOpen={isWhosThatPokemonModalOpen}
         onClose={toggleWhosThatPokemonModal}
       />
+      <ThemeModal isOpen={isThemeModalOpen} onClose={toggleThemeModal} />
     </>
   );
 };

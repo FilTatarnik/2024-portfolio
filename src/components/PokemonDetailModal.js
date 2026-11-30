@@ -49,7 +49,7 @@ const PokemonDetailModal = ({ pokemon, isOpen, onClose }) => {
             href={tcgPlayerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4"
+            className="block w-full text-center bg-universal-600 hover:bg-universal-700 text-white font-bold py-2 px-4 rounded mt-4"
           >
             View on TCG Player
           </a>

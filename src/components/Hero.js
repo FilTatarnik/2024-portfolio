@@ -98,13 +98,13 @@ const Projects = () => {
               key={project.id}
               className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
             >
-              <h3 className="text-2xl font-bold mb-4 text-blue-400">
+              <h3 className="text-2xl font-bold mb-4 text-universal-400">
                 {project.title}
               </h3>
               <p className="text-gray-300 mb-4">{project.description}</p>
               <button
                 onClick={() => openModal(project)}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                className="bg-universal-600 hover:bg-universal-700 text-white font-bold py-2 px-4 rounded"
               >
                 View Project Details
               </button>
@@ -127,7 +127,7 @@ const Projects = () => {
                   href={currentProject.visitUrl || currentProject.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                  className="bg-universal-600 hover:bg-universal-700 text-white font-bold py-2 px-4 rounded"
                 >
                   Visit Site
                 </a>
