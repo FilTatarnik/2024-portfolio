@@ -9,8 +9,8 @@ const TOTAL = 151;
 // Got a new card? Delete its number here, then redeploy.
 // Every number NOT in this list counts as owned. Visitors can't change this.
 const MISSING_IDS = [
-  3, 9, 18, 26, 31, 34, 36, 38, 40, 45, 62, 65, 68, 71, 82, 89, 94, 97, 101,
-  106, 107, 110, 112, 113, 115, 117, 122, 123, 127, 130, 131, 132, 135, 136,
+  3, 9, 18, 26, 31, 34, 36, 40, 62, 65, 71, 89, 94, 97, 101,
+  106, 110, 112, 113, 115, 117, 122, 127, 130, 132, 135, 136,
   141, 142, 143, 144, 145, 146, 149, 150, 151,
 ];
 
