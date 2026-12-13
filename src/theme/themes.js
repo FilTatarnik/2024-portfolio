@@ -5,86 +5,106 @@
 // Shades used anywhere in the site. Add more here if you use new ones.
 export const SHADES = [100, 300, 400, 500, 600, 700, 800, 900];
 
+// RYB color wheel themes. 500 = base hex; 100-400 mixed toward white,
+// 600-900 mixed toward black (sRGB). Order: 3 primary, 3 secondary, 6 tertiary.
 export const themes = [
+  // Primary
   {
-    id: 'sage',
-    name: 'Sage',
-    // 500 is the common sage hex #9CAF88. Other shades are hand-picked.
+    id: 'red',
+    name: 'Red',
     shades: {
-      100: 'E8EEE2', 300: 'BFCDB2', 400: 'AEBF9B', 500: '9CAF88',
-      600: '6F8562', 700: '5B6E4D', 800: '4A5A3F', 900: '3A4632',
+      100: 'FAE7E7', 300: 'EEA5A5', 400: 'E46E6E', 500: 'D93636',
+      600: 'B82E2E', 700: '982626', 800: '771E1E', 900: '5B1717',
     },
   },
   {
-    id: 'violet',
-    name: 'Violet',
+    id: 'yellow',
+    name: 'Yellow',
     shades: {
-      100: 'ede9fe', 300: 'c4b5fd', 400: 'a78bfa', 500: '8b5cf6',
-      600: '7c3aed', 700: '6d28d9', 800: '5b21b6', 900: '4c1d95',
+      100: 'FCF6E4', 300: 'F5DE9B', 400: 'EECA5E', 500: 'E8B520',
+      600: 'C59A1B', 700: 'A27F16', 800: '806412', 900: '614C0D',
     },
   },
   {
-    id: 'amber',
-    name: 'Amber',
+    id: 'blue',
+    name: 'Blue',
     shades: {
-      100: 'fef3c7', 300: 'fcd34d', 400: 'fbbf24', 500: 'f59e0b',
-      600: 'd97706', 700: 'b45309', 800: '92400e', 900: '78350f',
+      100: 'E6ECF9', 300: 'A1B7EA', 400: '698CDD', 500: '2F5FD0',
+      600: '2851B1', 700: '214292', 800: '1A3472', 900: '142857',
+    },
+  },
+  // Secondary
+  {
+    id: 'orange',
+    name: 'Orange',
+    shades: {
+      100: 'FCEFE6', 300: 'F5C2A1', 400: 'EE9D69', 500: 'E8772E',
+      600: 'C56527', 700: 'A25320', 800: '804119', 900: '613213',
     },
   },
   {
     id: 'green',
     name: 'Green',
     shades: {
-      100: 'dcfce7', 300: '86efac', 400: '4ade80', 500: '22c55e',
-      600: '16a34a', 700: '15803d', 800: '166534', 900: '14532d',
+      100: 'E6F3EA', 300: 'A1D3B0', 400: '69B980', 500: '2E9E4F',
+      600: '278643', 700: '206F37', 800: '19572B', 900: '134221',
     },
   },
   {
-    id: 'fuchsia',
-    name: 'Fuchsia',
+    id: 'purple',
+    name: 'Purple',
     shades: {
-      100: 'fae8ff', 300: 'f0abfc', 400: 'e879f9', 500: 'd946ef',
-      600: 'c026d3', 700: 'a21caf', 800: '86198f', 900: '701a75',
+      100: 'EFE8F8', 300: 'C4A9E4', 400: 'A075D5', 500: '7B3FC4',
+      600: '6936A7', 700: '562C89', 800: '44236C', 900: '341A52',
+    },
+  },
+  // Tertiary
+  {
+    id: 'red-orange',
+    name: 'Red-orange',
+    shades: {
+      100: 'FBEAE6', 300: 'F1B1A1', 400: 'E98269', 500: 'E0522F',
+      600: 'BE4628', 700: '9D3921', 800: '7B2D1A', 900: '5E2214',
     },
   },
   {
-      id: 'rose',
-      name: 'Rose',
-      shades: {
-        100: 'ffe4e6', 300: 'fda4af', 400: 'fb7185', 500: 'f43f5e',
-        600: 'e11d48', 700: 'be123c', 800: '9f1239', 900: '881337',
-      },
-  },
-  {
-    id: 'lavender',
-    name: 'Lavender',
+    id: 'yellow-orange',
+    name: 'Yellow-orange',
     shades: {
-      100: 'F3F0FB', 300: 'D4CCF2', 400: 'BFB3EC', 500: 'A999E3',
-      600: '8F7FD6', 700: '7767BD', 800: '5F509A', 900: '483C78',
+      100: 'FDF3E4', 300: 'F7D29C', 400: 'F3B660', 500: 'EE9A22',
+      600: 'CA831D', 700: 'A76C18', 800: '835513', 900: '64410E',
     },
   },
   {
-    id: 'blush',
-    name: 'Blush',
+    id: 'yellow-green',
+    name: 'Yellow-green',
     shades: {
-      100: 'FDF0F3', 300: 'F5C6D3', 400: 'EFAFC2', 500: 'E697AE',
-      600: 'D67A98', 700: 'BD6282', 800: '9A4D68', 900: '7A3B52',
+      100: 'F1F6E5', 300: 'CCDE9F', 400: 'ADCA66', 500: '8DB52A',
+      600: '789A24', 700: '637F1D', 800: '4E6417', 900: '3B4C12',
     },
   },
   {
-    id: 'butter',
-    name: 'Butter',
+    id: 'blue-green',
+    name: 'Blue-green',
     shades: {
-      100: 'FFFBEA', 300: 'FFEFA8', 400: 'FFE58A', 500: 'F9D85C',
-      600: 'E8C13E', 700: 'C9A22E', 800: '9D7E22', 900: '745C18',
+      100: 'E4F2F1', 300: '9ACDCA', 400: '5EAEAB', 500: '1F8F8A',
+      600: '1A7A75', 700: '166461', 800: '114F4C', 900: '0D3C3A',
     },
   },
   {
-    id: 'mint',
-    name: 'Mint',
+    id: 'blue-purple',
+    name: 'Blue-purple',
     shades: {
-      100: 'EEF9F4', 300: 'BDE9D4', 400: '9FDFC4', 500: '7ED1B0',
-      600: '5FBB98', 700: '4A9D80', 800: '3A7D66', 900: '2C5E4D',
+      100: 'EAE9F9', 300: 'B0ACE7', 400: '807AD8', 500: '4F46C9',
+      600: '433CAB', 700: '37318D', 800: '2B266F', 900: '211D54',
+    },
+  },
+  {
+    id: 'red-purple',
+    name: 'Red-purple',
+    shades: {
+      100: 'F6E7F1', 300: 'DCA6CA', 400: 'C871AB', 500: 'B23A8A',
+      600: '973175', 700: '7D2961', 800: '62204C', 900: '4B183A',
     },
   },
 ];
