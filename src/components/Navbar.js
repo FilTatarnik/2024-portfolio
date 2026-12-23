@@ -150,7 +150,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
                 Stocks
               </button>
             </li>
-            <li>
+            {/* <li>
               <button
                 onClick={toggleOsrsModal}
                 className="flex items-center text-gray-700 hover:text-universal-600 cursor-pointer transition-colors"
@@ -158,7 +158,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
                 <ChartColumnIncreasing size={20} className="mr-2" />
                 Osrs Stats
               </button>
-            </li>
+            </li>*/}
             <li>
               <button
                 onClick={toggleStrainModal}
