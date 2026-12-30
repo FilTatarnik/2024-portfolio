@@ -41,6 +41,7 @@ const normalize = (s) =>
 
 const findPrintings = (pokemon) =>
   cached(matchCache, pokemon.id, async () => {
+    if (pokemon.id === 151) return [await getCard("miscp-001")]; // Ancient Mew
     const target = normalize(pokemon.name);
     const sets = await Promise.all(VINTAGE_SETS.map(getSet));
     const vintage = sets.flatMap((set) =>
@@ -55,6 +56,16 @@ const findPrintings = (pokemon) =>
     const results = await getJson(`${API}/cards?name=${encodeURIComponent(term)}`);
     return results.filter((c) => normalize(c.name) === target).slice(0, 1);
   });
+
+// The printing the modal opens on, as { number, setName }, or null if none exists.
+// Used by "Copy missing list" so both always show the same card number.
+export const getDefaultCardNumber = async (pokemon) => {
+  const [first] = await findPrintings(pokemon);
+  if (!first) return null;
+  // Fallback search results don't carry a set name, so read it from the full card
+  const setName = first.setName ?? (await getCard(first.id)).set?.name;
+  return { number: first.localId, setName };
+};
 
 // "1st-edition-holofoil" -> "1st Edition Holofoil"
 const labelize = (key) =>

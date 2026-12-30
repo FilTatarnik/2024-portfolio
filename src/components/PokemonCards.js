@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import PokemonDetailModal from "./PokemonDetailModal";
+import PokemonDetailModal, { getDefaultCardNumber } from "./PokemonDetailModal";
 
 const TOTAL = 151;
 
@@ -38,6 +38,13 @@ const toDisplayName = (slug) =>
 
 const padNumber = (id) => `#${String(id).padStart(3, "0")}`;
 
+const COPY_LABELS = {
+  idle: "Copy missing list",
+  loading: "Copying…",
+  copied: "Copied!",
+  error: "Couldn't copy",
+};
+
 const FILTERS = ["all", "missing", "owned"];
 
 const PokemonCards = ({ isOpen = true, onClose }) => {
@@ -46,7 +53,7 @@ const PokemonCards = ({ isOpen = true, onClose }) => {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedPokemon, setSelectedPokemon] = useState(null);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState("idle"); // see COPY_LABELS
 
   const owned = useMemo(() => new Set(OWNED_IDS), []);
 
@@ -110,18 +117,39 @@ const PokemonCards = ({ isOpen = true, onClose }) => {
     });
   }, [allCards, owned, filter, search]);
 
+  // "#15 Venusaur (Base Set)": the number printed on the card, same as the modal
+  const buildMissingList = async () => {
+    const lines = await Promise.all(
+      allCards
+        .filter((c) => !owned.has(c.id))
+        .map(async (c) => {
+          const card = await getDefaultCardNumber(c);
+          if (!card) return `${c.displayName} (no card found)`;
+          return `#${card.number} ${c.displayName}${card.setName ? ` (${card.setName})` : ""}`;
+        }),
+    );
+    return lines.join("\n") || "Collection complete!";
+  };
+
   const copyMissing = async () => {
-    const list = allCards
-      .filter((c) => !owned.has(c.id))
-      .map((c) => `${padNumber(c.id)} ${c.displayName}`)
-      .join("\n");
+    setCopyState("loading");
     try {
-      await navigator.clipboard.writeText(list || "Collection complete!");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+        // Start the write during the click and let the text arrive later:
+        // Safari blocks clipboard writes that begin after waiting on a fetch.
+        const blob = buildMissingList().then(
+          (text) => new Blob([text], { type: "text/plain" }),
+        );
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+      } else {
+        await navigator.clipboard.writeText(await buildMissingList());
+      }
+      setCopyState("copied");
     } catch {
-      // clipboard blocked (e.g. non-HTTPS)
+      // card lookup failed, or clipboard blocked (e.g. non-HTTPS)
+      setCopyState("error");
     }
+    setTimeout(() => setCopyState("idle"), 2000);
   };
 
   if (!isOpen) return null;
@@ -199,10 +227,10 @@ const PokemonCards = ({ isOpen = true, onClose }) => {
             />
             <button
               onClick={copyMissing}
-              disabled={status !== "ready"}
+              disabled={status !== "ready" || copyState !== "idle"}
               className="px-3 py-1.5 text-sm rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 disabled:opacity-50"
             >
-              {copied ? "Copied!" : "Copy missing list"}
+              {COPY_LABELS[copyState]}
             </button>
           </div>
         </div>
