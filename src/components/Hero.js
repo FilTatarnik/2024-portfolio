@@ -81,6 +81,30 @@ const Projects = () => {
       url: "https://filtatarnik.github.io/Fils_flooring/",
       githubUrl: "https://github.com/FilTatarnik/Fils_flooring",
     },
+    {
+      id: 7,
+      title: "Strain List",
+      description:
+        "Strain List is a web app that lets users search various cannabis strains and learn more about them. It's build with React/Nodejs.",
+      url: "https://filtatarnik.github.io/strainlist/",
+      githubUrl: "https://github.com/FilTatarnik/strainlist",
+    },
+    {
+      id: 8,
+      title: "Pokemon Card Missing List",
+      description:
+        "This is a quick react component made to track my progress collecting the Original 151 Pokemon Cards. It's built inside of my portfolio so there unfortunately isn't a github repo for it. It's right there to your left on Desktop in the navbar, you can see for youself!",
+      url: "",
+      githubUrl: "",
+    },
+    {
+      id: 9,
+      title: "Stockdashboard",
+      description:
+        "TradingView recently made changes to their website so the free version only gets you a certain amount of tickers that can be tracked. Which lead to Stockdashboard. It's written in Python. It's not tick by tick but it can be refreshed every 15s or so. It's good enough for me. I can add features as I see fit.",
+      url: "",
+      githubUrl: "https://github.com/FilTatarnik/stockdashboard2026",
+    },
   ];
 
   return (
