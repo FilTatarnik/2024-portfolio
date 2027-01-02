@@ -6,14 +6,14 @@ import AboutUs from "./components/AboutUs";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 // import CodeSandboxModal from "./components/CodeSandboxModal";
-// import { SnowOverlay } from 'react-snow-overlay';
+import { SnowOverlay } from 'react-snow-overlay';
 
 function App() {
   const [isNavbarOpen, setIsNavbarOpen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* <SnowOverlay /> */}
+      <SnowOverlay />
 
       <Navbar isOpen={isNavbarOpen} setIsOpen={setIsNavbarOpen} />
       <div className="flex-grow pl-0 md:pl-64">
