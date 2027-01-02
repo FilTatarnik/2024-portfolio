@@ -15,19 +15,23 @@ const AboutUs = () => (
         <p className="text-gray-700">
           I'm a full-stack web developer building functional, user-focused
           applications using React, Node.js, and PostgreSQL. I'm currently
-          expanding into mobile development with React Native and deepening my
-          understanding of core programming fundamentals. I'm looking for a
+          expanding into learning more about Local AI Systems and integrating a local LLM System.
+          <br />
+          <br />
+          I'm looking for a
           developer role where I can contribute to a collaborative team, learn
           from experienced engineers, and build clean, reliable software.
           <br />
           <br />
-          When I'm not coding, I'm usually building PCs for friends, tweaking
-          mechanical keyboards, making music in Ableton, or going down
-          audiophile rabbit holes. I collect Yu-Gi-Oh! and Pokémon cards,
-          snowboard when I can, and have been playing Old School RuneScape long
-          enough to get genuinely excited watching other people get drops. I
+          I'm usually building PCs for friends, tweaking
+          mechanical keyboards, making music in Ableton, or going down rabbit holes.
+          <br />
+          I collect Yu-Gi-Oh! and Pokémon cards,
+          snowboard when I can, and three of the best friends I could ever ask for. I
           cook, I sauna, I collect Le Creuset from Goodwill, and I've been known
-          to solve a Rubik's Cube or two. Family means everything to me, I still
+          to solve a Rubik's Cube or two.
+          <br />
+          Family means everything to me, I still
           see mine every single day, and I have a 16.5 year old cat who's been
           with me through it all.
         </p>
@@ -41,7 +45,7 @@ const AboutUs = () => (
           </div>
           <div>
             <span className="font-semibold text-universal-600">
-              Backend & Databases:
+              Backend & Servers & Databases:
             </span>{" "}
             Node.js, Express, PostgreSQL, Sequelize, RESTful APIs
           </div>
@@ -49,46 +53,40 @@ const AboutUs = () => (
             <span className="font-semibold text-universal-600">
               Tools & Methodology:
             </span>{" "}
-            Git, GitHub, Agile, Firebase, Cloudflare, GitHub Pages
+            Python, Git, GitHub, Agile, Firebase, Cloudflare, GitHub Pages
           </div>
           <div>
             <span className="font-semibold text-universal-600">Systems:</span>{" "}
-            Windows, Linux, macOS
+            Linux, Windows, macOS
           </div>
           <div>
-            <span className="font-semibold text-universal-600">Other:</span> Python,
-            Music Production, Rubik's Cube, PC Building
+            <span className="font-semibold text-universal-600">Other:</span>{" "}
+             Music Production, Rubik's Cube, PC Building, snowboarding, ADHD levels of concencration, Thrifting, FF7
           </div>
         </div>
       </div>
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
         <h3 className="text-2xl font-bold mb-4 text-universal-700">Experience</h3>
         <p className="text-gray-700">
-          My background is years of building real projects and running my own
+          I have years of building websites, web applications, APIs and databases. I've worked collaboratively with teams and have experience delivering under a time constraint.  I've shipped a dog walking app, a dating
+          app, a Pokémon card tracker, an OSRS stats viewer, a
+          multiplayer Who's That Pokémon game, a strain
+          lookup tool, a stock watchlist dashboard, a pokemon color pallete viewer, and single page websites for small businesses. All built and deployed
+          on my own. I've beaten Cup Head.
+          {/* My background is years of building real projects and running my own
           business. I've shipped a dog walking marketplace (LeashPals), a dating
           app (Charm), a Pokémon card tracker, an OSRS stats viewer, a
           multiplayer Who's That Pokémon game powered by Firebase, a strain
           lookup tool, and a stock watchlist dashboard, all built and deployed
-          on my own.
+          on my own.*/}
         </p>
       </div>
       <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
         <h3 className="text-2xl font-bold mb-4 text-universal-700">Education</h3>
         <div className="text-gray-700">
           <p className="font-semibold text-universal-600 mb-2">
-            General Assembly Chicago
+            Self Taught
           </p>
-          <p className="font-medium mb-3">Full Stack Developer Bootcamp</p>
-          <ul className="space-y-2 list-none">
-            <li>
-              Focused on full-stack JavaScript development and modern
-              engineering frameworks
-            </li>
-            <li>
-              Collaborated in sprint teams to build, test, and deploy web
-              applications
-            </li>
-          </ul>
         </div>
       </div>
     </div>

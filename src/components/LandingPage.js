@@ -11,7 +11,8 @@ const LandingPage = () => (
         Filip Tatarnik
       </h1>
       <p className="text-lg md:text-xl lg:text-2xl mb-8 animate-fade-in-up">
-        Let's get some work done
+        Welcome to my personal website where I have a bunch of stuff I built, so I don't have to leave.
+
       </p>
       <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 mt-8">
         <Link to="about" smooth={true} duration={500}>
